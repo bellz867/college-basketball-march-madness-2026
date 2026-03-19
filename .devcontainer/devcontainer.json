@@ -1,0 +1,23 @@
+{
+    "name": "March Madness Engine (Ubuntu 24 + uv)",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "workspaceMount": "source=${localWorkspaceFolder},target=/project,type=bind",
+    "workspaceFolder": "/project",
+    "remoteUser": "ubuntu",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/project/.venv/bin/python",
+                "python.terminal.activateEnvironment": true
+            },
+            "extensions": [
+                "ms-python.python",
+                "charliermarsh.ruff", 
+                "batisteo.vscode-django"
+            ]
+        }
+    },
+    "postCreateCommand": "uv init --no-readme && uv add django requests"
+}
